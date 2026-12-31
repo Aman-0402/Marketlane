@@ -14,18 +14,25 @@
  * libraries and images used here keep their own licenses.
  */
 
-import { type ReactNode, Suspense, useRef } from "react";
+import { type ReactNode, Suspense, useEffect, useRef } from "react";
+import { markReady } from "./hooks";
 import "../styles/pageflow.css";
 
 /** True once the visitor has moved to another page. The listener is added when this file loads, so it runs before the app reacts to the same change. */
 let moved = false;
 if (typeof window !== "undefined") addEventListener("hashchange", () => { moved = true; });
 
+/** Mounts only once the page above it has loaded. */
+function Ready() {
+  useEffect(markReady, []);
+  return null;
+}
+
 function Page({ children }: { children: ReactNode }) {
   const go = useRef(moved).current;
   return (
     <div className={go ? "pf pf-go" : "pf"}>
-      <Suspense fallback={<section className="wrap pf-wait loading" aria-busy="true" role="status">Loading</section>}>{children}</Suspense>
+      <Suspense fallback={<section className="wrap pf-wait loading" aria-busy="true" role="status">Loading</section>}>{children}<Ready /></Suspense>
     </div>
   );
 }

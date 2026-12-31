@@ -18,7 +18,7 @@ import { Home, MoreHorizontal, Package, Search, ShoppingBag, Store, X } from "lu
 import { Component, type ReactNode, Suspense, useEffect, useRef, useState } from "react";
 import { api } from "../api/service.js";
 import { countOf } from "../lib/cart.js";
-import { go, prefersReducedMotion, say, useCart, useHeaderHide, useRoute, useSession, useSheet } from "./hooks";
+import { go, prefersReducedMotion, say, useCart, useHeaderHide, useReady, useRoute, useSession, useSheet } from "./hooks";
 import "../styles/shell.css";
 
 export function LogoMark({ size = 28 }: { size?: number }) {
@@ -213,7 +213,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <main id="main" tabIndex={-1}>
         <Guard key={r.raw.split("?")[0]}><Suspense fallback={<section className="wrap loading" role="status">Loading</section>}>{children}</Suspense></Guard>
       </main>
-      <Footer />
+      {useReady() && <Footer />}
       <TabBar route={route} />
       <div id="live" className="sr" role="status" aria-live="polite" />
     </>

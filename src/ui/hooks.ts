@@ -221,3 +221,19 @@ export function useTitle(title: string) {
     document.title = title ? `${title} | Marketlane` : "Marketlane | Small shops, one cart";
   }, [title]);
 }
+
+// ---- the footer waits for the first page, so it never sits in view and then jumps when the page arrives
+
+let ready = false;
+const readySubs = new Set<() => void>();
+export const markReady = () => {
+  if (ready) return;
+  ready = true;
+  readySubs.forEach((f) => f());
+};
+export const useReady = () =>
+  useSyncExternalStore(
+    (cb) => (readySubs.add(cb), () => readySubs.delete(cb)),
+    () => ready,
+    () => ready,
+  );

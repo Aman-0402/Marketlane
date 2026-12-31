@@ -39,7 +39,7 @@ function Front({ s }: { s: Shop }) {
   const vars = { "--fa": t.accent, "--fb": t.accent2, "--fbg": t.bg, "--fink": t.ink, "--fline": t.line } as CSSProperties;
   const kind = KIND_LABEL[s.kind as keyof typeof KIND_LABEL];
   return (
-    <a className="front" href={`#/shop/${s.slug}`} style={vars} aria-label={`${s.name}, ${kind}, ${s.city}. Open the shop.`}>
+    <a className="front" href={`#/shop/${s.slug}`} style={vars}>
       <Awning a={t.accent} b={t.accent2} />
       <span className="sign">{s.name}</span>
       <span className="win"><Art spec={s.window as never} decor ratio={false} /></span>

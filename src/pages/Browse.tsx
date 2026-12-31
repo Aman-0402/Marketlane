@@ -98,7 +98,7 @@ export default function Browse() {
           </form>
         </details>
         <div>
-          {found.error ? <p className="err" role="alert">{found.error.message}</p> : list.length === 0 && !found.loading ? (
+          {found.error ? <p className="err" role="alert">{found.error.message}</p> : found.loading && !found.data ? <p className="loading" role="status">Loading</p> : list.length === 0 ? (
             <div className="empty"><b>Nothing matches.</b><p>Try fewer words, or clear a filter.</p>{(active > 0 || q) && <button type="button" className="btn" onClick={reset}>Clear everything</button>}</div>
           ) : (
             <>

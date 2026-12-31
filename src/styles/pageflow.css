@@ -17,7 +17,7 @@
 /* Page change: the new page opens from the top down while it rises a little. A clip-path and a transform, no opacity, so
    contrast checks never see half-faded text. Nothing plays on the first page of a visit or with reduced motion. */
 .pf { display: block; }
-.pf-wait { min-height: 60svh; padding-block: 3rem; }
+.pf-wait { min-height: 100svh; padding-block: 3rem; }
 @media (prefers-reduced-motion: no-preference) {
   .pf-go { animation: pf-open 520ms cubic-bezier(0.4, 0, 0.15, 1) backwards; }
 }

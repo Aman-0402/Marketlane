@@ -1,0 +1,32 @@
+{
+  "name": "marketlane",
+  "private": true,
+  "author": "Aman Raj (Aman-0402) <https://aman-0402.github.io/freelancer/>",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "tsc --noEmit",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/big-shoulders-display": "^6.0.2",
+    "@fontsource-variable/josefin-sans": "^6.0.2",
+    "@fontsource-variable/schibsted-grotesk": "^6.0.2",
+    "@fontsource/bree-serif": "^6.0.0",
+    "@fontsource/dela-gothic-one": "^6.0.1",
+    "@fontsource/patrick-hand": "^6.0.2",
+    "@fontsource/young-serif": "^6.0.2",
+    "lucide-react": "^1.98.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

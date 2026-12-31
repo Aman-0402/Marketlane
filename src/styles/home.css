@@ -85,3 +85,6 @@
   .bigsearch .btn { padding-inline: 0.9rem; }
 }
 @media (prefers-reduced-motion: reduce) { .front, .kind { transition: none; } .front:hover, .kind:hover { translate: none; } }
+
+/* below the first screen: laid out only when they scroll near, so the first layout covers the header and the lane only */
+.sect, .sellband { content-visibility: auto; contain-intrinsic-size: auto 34rem; }

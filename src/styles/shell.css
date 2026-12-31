@@ -84,3 +84,5 @@ main:has(> .pf > .shopwrap) + .foot { margin-top: 0; }
 @keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
 @media (min-width: 48rem) { .tb-root { display: none; } }
 @media (prefers-reduced-motion: reduce) { .head { transition: none; } .tb-sheet { animation: none; } }
+
+.foot { content-visibility: auto; contain-intrinsic-size: auto 26rem; }

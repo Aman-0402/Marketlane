@@ -85,7 +85,7 @@ export function Header({ route }: { route: string }) {
           {user?.role === "buyer" && <a href="#/orders" aria-current={route === "orders" ? "page" : undefined}>Orders</a>}
           <a href="#/account" aria-current={route === "account" ? "page" : undefined}>{user ? user.name.split(" ")[0] : "Sign in"}</a>
           <a className="cartlink" href="#/cart" aria-current={route === "cart" ? "page" : undefined}>
-            <ShoppingBag size={20} aria-hidden /><span>Cart</span>{countOf(cart) > 0 && <b className="count"><span className="sr">{countOf(cart)} items, </span><span aria-hidden>{countOf(cart)}</span></b>}
+            <ShoppingBag size={20} aria-hidden /><span>Cart</span>{countOf(cart) > 0 && <b className="count"><span className="sr">{countOf(cart)} {countOf(cart) === 1 ? "item" : "items"}, </span><span aria-hidden>{countOf(cart)}</span></b>}
           </a>
         </nav>
       </div>
@@ -131,7 +131,7 @@ export function TabBar({ route }: { route: string }) {
         {tabs.map((t) => (
           <a key={t.to} href={`#${t.to}`} aria-current={route === t.id ? "page" : undefined}>
             <t.Icon size={22} aria-hidden /><span>{t.label}</span>
-            {!!t.badge && <b className="tb-count"><span className="sr">{t.badge} items, </span><span aria-hidden>{t.badge}</span></b>}
+            {!!t.badge && <b className="tb-count"><span className="sr">{t.badge} {t.badge === 1 ? "item" : "items"}, </span><span aria-hidden>{t.badge}</span></b>}
           </a>
         ))}
         <button type="button" ref={more} aria-expanded={open} aria-controls="tb-sheet" aria-haspopup="dialog" aria-current={inMore ? "page" : undefined} onClick={() => setOpen((o) => !o)}>

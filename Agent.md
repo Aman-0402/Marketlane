@@ -46,7 +46,12 @@ A sample multi-seller marketplace, one of the demo sites of Aman Raj's freelance
 - Hooks must not come after an early `return`. The checkout once crashed when the cart emptied after paying.
 - Settings (commission, fees, return days) apply to new orders only; an order keeps the numbers it was placed with.
 - Earning formula: `total - commission - payFee`. Cancel: refund the total. Approved return: refund items, reverse commission, shop keeps shipping and cash fee.
+- The footer renders only after the first page has mounted (`markReady` in the `Ready` component of `PageFlow.tsx`, `useReady` in `Layout`), and `section.loading` and `.loading` are a screen tall. Without both, the footer sat under a short loading block and jumped on every cold load (layout shift 0.25).
+- Do not put `content-visibility: auto` on `.foot`: Lighthouse's snapshot then reads its muted text against the wrong background and accessibility drops to 96. It is fine on `.sect` and `.sellband`.
+- An `aria-label` on a link must contain the link's visible text, or Lighthouse flags `label-content-name-mismatch`. The shop fronts on Home use their visible text as the name.
 
 ## Progress
 
 - 2027-01-01: first version built and deployed. Buyer, seller and admin sides, five themed shops, 42 tests.
+- 2027-01-01: checks run on the live site. 42 tests, tsc and build clean; buy, failed payment, cancel, seller and admin flow in Chromium; no sideways scroll 320 to 2560 on buyer, seller and admin routes; Playwright WebKit iPhone 14 and SE (not real iOS Safari). Lighthouse mobile, three runs each on Home, Browse, Cart and a shop page: accessibility 100 and best practices 100 on every run, performance 87 to 99, layout shift 0 to 0.027 (SEO is 60 on purpose: `noindex`).
+- 2027-01-01: added to the portfolio Work page (freelancer repo, `/work/marketlane/` and its start page, plan PDF `online-marketplace-website-plans.pdf`, commit 0375186) and to the leads dashboard as the `online-marketplace` plan (business repo, commit 3991a83). The Work page screenshot and poster were captured from the live site: if the look changes, retake them (`marketlane-desktop.webp`, `posters/marketlane.webp` in the freelancer repo).
